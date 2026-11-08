@@ -30,8 +30,8 @@ namespace tbaricault::models
      * @brief Data model containing fields
      * 
      * @tparam Parent Model parent, use BaseModel for no parent
-     * @tparam This Real model class
-     * @tparam Field Model fields
+     * @tparam This Concrete derived type
+     * @tparam Fields Model fields
      */
     template<typename Parent, typename This, typename... Fields>
     class Model
