@@ -20,51 +20,51 @@ namespace tbaricault::models
         if constexpr (std::is_same_v<T, nlohmann::json>)
         {
             if (const auto* ptr = std::any_cast<std::nullopt_t>(&value))
-                return (nullptr);
+                return nullptr;
             if (const auto* ptr = std::any_cast<bool>(&value))
-                return (*ptr);
+                return *ptr;
             if (const auto* ptr = std::any_cast<std::string>(&value))
-                return (*ptr);
+                return *ptr;
             if (const auto* ptr = std::any_cast<int>(&value))
-                return (*ptr);
+                return *ptr;
             if (const auto* ptr = std::any_cast<unsigned int>(&value))
-                return (*ptr);
+                return *ptr;
             if (const auto* ptr = std::any_cast<long>(&value))
-                return (static_cast<int>(*ptr));
+                return static_cast<int>(*ptr);
             if (const auto* ptr = std::any_cast<long long>(&value))
-                return (static_cast<int>(*ptr));
+                return static_cast<int>(*ptr);
             if (const auto* ptr = std::any_cast<unsigned long>(&value))
-                return (static_cast<unsigned int>(*ptr));
+                return static_cast<unsigned int>(*ptr);
             if (const auto* ptr = std::any_cast<unsigned long long>(&value))
-                return (static_cast<unsigned int>(*ptr));
+                return static_cast<unsigned int>(*ptr);
             if (const auto* ptr = std::any_cast<float>(&value))
-                return (static_cast<double>(*ptr));
+                return static_cast<double>(*ptr);
             if (const auto* ptr = std::any_cast<double>(&value))
-                return (*ptr);
+                return *ptr;
             if (const auto* ptr = std::any_cast<long double>(&value))
-                return (static_cast<double>(*ptr));
+                return static_cast<double>(*ptr);
             if (const std::vector<std::any>* ptr = std::any_cast<std::vector<std::any>>(&value))
             {
                 nlohmann::json json = nlohmann::json::array();
                 for (const auto& value : *ptr)
                     json.push_back(extract<nlohmann::json>(value));
-                return (json);
+                return json;
             }
             if (const auto* ptr = std::any_cast<std::unordered_map<std::string, std::any>>(&value))
             {
                 nlohmann::json json = nlohmann::json::object();
                 for (const auto& [key, value] : *ptr)
                     json[key] = extract<nlohmann::json>(value);
-                return (json);
+                return json;
             }
         }
         else
         {
             using ContainerTraits = tbaricault::templates::ContainerTraits<T>;
             if (const auto* ptr = std::any_cast<T>(&value))
-                return (*ptr);
+                return *ptr;
             if constexpr (std::is_base_of_v<BaseModel, T>)
-                return (T{value});
+                return T{value};
             if constexpr (ContainerTraits::isContainer)
             {
                 using ValueTraits = FieldTraits<typename ContainerTraits::ValueType>;
@@ -83,7 +83,7 @@ namespace tbaricault::models
                             else
                                 throw std::invalid_argument("invalid value type");
                         }
-                        return (result);
+                        return result;
                     }
                 }
                 else if (const auto* ptr = std::any_cast<std::vector<std::any>>(&value))
@@ -99,35 +99,35 @@ namespace tbaricault::models
                         else
                             throw std::invalid_argument("invalid value type");
                     }
-                    return (result);
+                    return result;
                 }
             }
             if (const auto* ptr = std::any_cast<std::string>(&value))
             {
                 if constexpr (std::is_constructible_v<T, std::string>)
-                    return (T{*ptr});
-                return (tbaricault::uniconvert::convert<std::string, T>(*ptr));
+                    return T{*ptr};
+                return tbaricault::uniconvert::convert<std::string, T>(*ptr);
             }
             if (const auto* ptr = std::any_cast<bool>(&value))
-                return (tbaricault::uniconvert::convert<bool, T>(*ptr));
+                return tbaricault::uniconvert::convert<bool, T>(*ptr);
             if (const auto* ptr = std::any_cast<int>(&value))
-                return (tbaricault::uniconvert::convert<int, T>(*ptr));
+                return tbaricault::uniconvert::convert<int, T>(*ptr);
             if (const auto* ptr = std::any_cast<long>(&value))
-                return (tbaricault::uniconvert::convert<long, T>(*ptr));
+                return tbaricault::uniconvert::convert<long, T>(*ptr);
             if (const auto* ptr = std::any_cast<long long>(&value))
-                return (tbaricault::uniconvert::convert<long long, T>(*ptr));
+                return tbaricault::uniconvert::convert<long long, T>(*ptr);
             if (const auto* ptr = std::any_cast<unsigned long>(&value))
-                return (tbaricault::uniconvert::convert<unsigned long, T>(*ptr));
+                return tbaricault::uniconvert::convert<unsigned long, T>(*ptr);
             if (const auto* ptr = std::any_cast<unsigned long long>(&value))
-                return (tbaricault::uniconvert::convert<unsigned long long, T>(*ptr));
+                return tbaricault::uniconvert::convert<unsigned long long, T>(*ptr);
             if (const auto* ptr = std::any_cast<float>(&value))
-                return (tbaricault::uniconvert::convert<float, T>(*ptr));
+                return tbaricault::uniconvert::convert<float, T>(*ptr);
             if (const auto* ptr = std::any_cast<double>(&value))
-                return (tbaricault::uniconvert::convert<double, T>(*ptr));
+                return tbaricault::uniconvert::convert<double, T>(*ptr);
             if (const auto* ptr = std::any_cast<long double>(&value))
-                return (tbaricault::uniconvert::convert<long double, T>(*ptr));
+                return tbaricault::uniconvert::convert<long double, T>(*ptr);
             if (const auto* ptr = std::any_cast<char>(&value))
-                return (tbaricault::uniconvert::convert<char, T>(*ptr));
+                return tbaricault::uniconvert::convert<char, T>(*ptr);
         }
         throw std::invalid_argument("invalid value type");
     }
@@ -136,7 +136,7 @@ namespace tbaricault::models
     std::any normalize(const T& value)
     {
         if constexpr (std::is_base_of_v<BaseElement, T>)
-            return (value.normalize());
+            return value.normalize();
         using ContainerTraits = tbaricault::templates::ContainerTraits<T>;
         if constexpr (ContainerTraits::isContainer)
         {
@@ -146,7 +146,7 @@ namespace tbaricault::models
                 result.reserve(value.size());
                 for (const auto& [key, value] : value)
                     result.emplace(key, normalize(value));
-                return (result);
+                return result;
             }
             else
             {
@@ -154,23 +154,23 @@ namespace tbaricault::models
                 result.reserve(value.size());
                 for (const auto& value : value)
                     result.emplace_back(normalize(value));
-                return (result);
+                return result;
             }
         }
         if constexpr (std::is_same_v<T, nlohmann::json>)
         {
             if (value.is_null())
-                return (std::nullopt);
+                return std::nullopt;
             if (value.is_boolean())
-                return (value.template get<bool>());
+                return value.template get<bool>();
             if (value.is_string())
-                return (value.template get<std::string>());
+                return value.template get<std::string>();
             if (value.is_number_integer())
-                return (value.template get<int>());
+                return value.template get<int>();
             if (value.is_number_unsigned())
-                return (value.template get<unsigned int>());
+                return value.template get<unsigned int>();
             if (value.is_number_float())
-                return (value.template get<double>());
+                return value.template get<double>();
             if (value.is_array())
             {
                 std::vector<std::any> result;
@@ -186,7 +186,7 @@ namespace tbaricault::models
                         type = value.type();
                     }
                 }
-                return (result);
+                return result;
             }
             if (value.is_object())
             {
@@ -197,11 +197,11 @@ namespace tbaricault::models
                     for (const auto& [key, value] : value.items())
                         result[key] = normalize(value);
                 }
-                return (result);
+                return result;
             }
             throw std::invalid_argument("unknown JSON value type");
         }
-        return (value);
+        return value;
     }
 
 }

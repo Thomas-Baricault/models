@@ -34,25 +34,25 @@ namespace tbaricault::models
             this->set(other._value.value());
         else
             this->set(std::nullopt);
-        return (*this);
+        return *this;
     }
 
     template<typename T, typename Constraints, typename Options>
     Field<T, Constraints, Options>::operator const T&() const
     {
-        return (this->get());
+        return this->get();
     }
 
     template<typename T, typename Constraints, typename Options>
     Field<T, Constraints, Options>::operator T&()
     {
-        return (this->get());
+        return this->get();
     }
 
     template<typename T, typename Constraints, typename Options>
     bool Field<T, Constraints, Options>::isNull() const noexcept
     {
-        return (!this->_value.has_value());
+        return !this->_value.has_value();
     }
 
     template<typename T, typename Constraints, typename Options>
@@ -60,7 +60,7 @@ namespace tbaricault::models
     {
         if (!this->_value.has_value())
             throw std::runtime_error("field is null");
-        return (this->_value.value());
+        return this->_value.value();
     }
 
     template<typename T, typename Constraints, typename Options>
@@ -70,7 +70,7 @@ namespace tbaricault::models
             throw std::runtime_error("field is readonly");
         if (!this->_value.has_value())
             throw std::runtime_error("field is null");
-        return (this->_value.value());
+        return this->_value.value();
     }
 
     template<typename T, typename Constraints, typename Options>
@@ -135,8 +135,8 @@ namespace tbaricault::models
     std::any Field<T, Constraints, Options>::normalize() const
     {
         if (this->_value.has_value())
-            return (tbaricault::models::normalize(this->_value.value()));
-        return (std::nullopt);
+            return tbaricault::models::normalize(this->_value.value());
+        return std::nullopt;
     }
 
 }

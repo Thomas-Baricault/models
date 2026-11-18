@@ -18,7 +18,7 @@ namespace tbaricault::models
     {
         std::unordered_map<std::string_view, std::reference_wrapper<BaseField>> result;
         this->_getFields(result);
-        return (result);
+        return result;
     }
 
     BaseField& BaseModel::get(std::string_view name)
@@ -50,7 +50,7 @@ namespace tbaricault::models
     {
         std::unordered_map<std::string, std::any> result;
         this->_normalize(result);
-        return (result);
+        return result;
     }
 
     void BaseModel::update(const std::unordered_map<std::string, std::any>& data)

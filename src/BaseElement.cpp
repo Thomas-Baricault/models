@@ -14,7 +14,7 @@ namespace tbaricault::models
     BaseElement& BaseElement::operator=(const std::any& other)
     {
         this->set(other);
-        return (*this);
+        return *this;
     }
 
 }

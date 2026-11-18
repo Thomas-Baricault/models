@@ -18,7 +18,7 @@ namespace tbaricault::models::options
     template<typename T>
     constexpr bool Policy<Options...>::contains()
     {
-        return (tbaricault::templates::contains<T, Options...>::value);
+        return tbaricault::templates::contains<T, Options...>::value;
     }
 
 }

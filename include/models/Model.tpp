@@ -60,7 +60,7 @@ namespace tbaricault::models
     template<typename Parent, typename This, typename... Fields>
     std::unique_ptr<BaseModel> Model<Parent, This, Fields...>::clone() const
     {
-        return (std::make_unique<This>(*static_cast<const This*>(this)));
+        return std::make_unique<This>(*static_cast<const This*>(this));
     }
 
     template<typename Parent, typename This, typename... Fields>
@@ -69,9 +69,9 @@ namespace tbaricault::models
     {
         constexpr auto index = tbaricault::templates::find<Name, Fields...>::index;
         if constexpr (index == std::numeric_limits<std::size_t>::max())
-            return (Parent::template get<Name>());
+            return Parent::template get<Name>();
         else
-            return (std::get<index>(this->_fields));
+            return std::get<index>(this->_fields);
     }
 
     template<typename Parent, typename This, typename... Fields>
@@ -83,8 +83,8 @@ namespace tbaricault::models
                 ptr = &std::get<tbaricault::templates::find<Fields::name, Fields...>::index>(_fields);
         }(), ...);
         if (ptr)
-            return (*ptr);
-        return (Parent::get(name));
+            return *ptr;
+        return Parent::get(name);
     }
 
     template<typename Parent, typename This, typename... Fields>
