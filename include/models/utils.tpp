@@ -64,7 +64,7 @@ namespace tbaricault::models
             if (const auto* ptr = std::any_cast<T>(&value))
                 return *ptr;
             if constexpr (std::is_base_of_v<BaseModel, T>)
-                return T{value};
+                return T(value);
             if constexpr (ContainerTraits::isContainer)
             {
                 using ValueTraits = FieldTraits<typename ContainerTraits::ValueType>;
@@ -105,7 +105,7 @@ namespace tbaricault::models
             if (const auto* ptr = std::any_cast<std::string>(&value))
             {
                 if constexpr (std::is_constructible_v<T, std::string>)
-                    return T{*ptr};
+                    return T(*ptr);
                 return tbaricault::uniconvert::convert<std::string, T>(*ptr);
             }
             if (const auto* ptr = std::any_cast<bool>(&value))
