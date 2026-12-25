@@ -16,7 +16,9 @@ This is a C++23 library providing tools to create data models with custom fields
 - [Usage](#usage)
     - [Download and install](#download-and-install)
     - [Uninstall](#uninstall)
-    - [CMake](#cmake)
+    - [Add to your project](#add-to-your-project)
+        - [Statically](#statically)
+        - [Dynamically](#dynamically)
     - [Include](#include)
     - [Environment](#environment)
 - [Documentation](#documentation)
@@ -58,9 +60,9 @@ make install
 make uninstall
 ```
 
-### CMake
+### Add to your project
 
-Add the library to your project:
+#### Statically
 
 ```cmake
 find_package(tbaricault_models REQUIRED)
@@ -69,6 +71,18 @@ target_link_libraries(
     my_target
     PRIVATE
         tbaricault::models
+)
+```
+
+#### Dynamically
+
+```cmake
+find_package(tbaricault_models REQUIRED)
+
+target_link_libraries(
+    my_target
+    PRIVATE
+        tbaricault::models_shared
 )
 ```
 
